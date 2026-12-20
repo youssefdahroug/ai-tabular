@@ -1,0 +1,91 @@
+{
+ "data": {
+  "train_rows": 32561,
+  "test_rows": 16281,
+  "val_rows": 3256,
+  "positive_rate_train": 0.2408,
+  "positive_rate_test": 0.2362,
+  "majority_baseline_test": 0.7638
+ },
+ "sklearn_grid": {
+  "grid": [
+   {
+    "model": "logreg",
+    "C": 0.1,
+    "val": 0.8483
+   },
+   {
+    "model": "logreg",
+    "C": 1.0,
+    "val": 0.8474
+   },
+   {
+    "model": "hist_gbm",
+    "learning_rate": 0.1,
+    "leaves": 31,
+    "val": 0.8618
+   },
+   {
+    "model": "hist_gbm",
+    "learning_rate": 0.1,
+    "leaves": 63,
+    "val": 0.8615
+   },
+   {
+    "model": "random_forest",
+    "trees": 300,
+    "val": 0.8557
+   }
+  ],
+  "wall": 6.0
+ },
+ "logreg": {
+  "config": {
+   "model": "logreg",
+   "C": 0.1,
+   "val": 0.8483
+  },
+  "test_accuracy": 0.8533,
+  "test_auc": 0.9059
+ },
+ "hist_gbm": {
+  "config": {
+   "model": "hist_gbm",
+   "learning_rate": 0.1,
+   "leaves": 31,
+   "val": 0.8618
+  },
+  "test_accuracy": 0.8749,
+  "test_auc": 0.9273,
+  "wall": 6.7
+ },
+ "random_forest": {
+  "config": {
+   "model": "random_forest",
+   "trees": 300,
+   "val": 0.8557
+  },
+  "test_accuracy": 0.8647,
+  "test_auc": 0.9159
+ },
+ "mlp_grid": {
+  "val_by_hidden": {
+   "64": 0.8532,
+   "128": 0.8477
+  },
+  "best_hidden": 64,
+  "wall": 8.7
+ },
+ "mlp": {
+  "config": {
+   "hidden": 64,
+   "emb": 8,
+   "epochs": 30,
+   "lr": 0.001
+  },
+  "test_accuracy": 0.8555,
+  "test_auc": 0.9085,
+  "params": 9649,
+  "wall": 12.4
+ }
+}
